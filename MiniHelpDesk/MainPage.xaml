@@ -1,0 +1,185 @@
+﻿<ContentPage
+    x:Class="MiniHelpDesk.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="MiniHelpDesk"
+    BackgroundColor="#F3F4F6">
+
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="15">
+
+        <Label
+            Text="MiniHelpDesk — zgłoszenia"
+            FontSize="26"
+            FontAttributes="Bold"
+            TextColor="#1F2937" />
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="20">
+
+            <!-- Formularz -->
+            <ScrollView Grid.Column="0">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Dane zgłoszenia"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#1F2937" />
+
+                    <Label Text="Nazwa zgłoszenia" />
+
+                    <Entry
+                        Placeholder="Np. Problem z komputerem"
+                        Text="{Binding Name}" />
+
+                    <Label
+                        Text="{Binding NameError}"
+                        TextColor="Red"
+                        IsVisible="{Binding HasNameError}"
+                        FontSize="12" />
+
+                    <Label Text="Opis problemu" />
+
+                    <Editor
+                        Placeholder="Opisz problem (minimum 10 znaków)"
+                        Text="{Binding Description}"
+                        HeightRequest="120" />
+
+                    <Label
+                        Text="{Binding DescriptionError}"
+                        TextColor="Red"
+                        IsVisible="{Binding HasDescriptionError}"
+                        FontSize="12" />
+
+                    <Label Text="Priorytet" />
+
+                    <Picker
+                        Title="Wybierz priorytet"
+                        ItemsSource="{Binding Priorities}"
+                        SelectedItem="{Binding Priority}" />
+
+                    <Label
+                        Text="{Binding PriorityError}"
+                        TextColor="Red"
+                        IsVisible="{Binding HasPriorityError}"
+                        FontSize="12" />
+
+                    <Label
+                        Text="Status zgłoszenia"
+                        FontAttributes="Bold" />
+
+                    <Picker
+                        Title="Wybierz status"
+                        ItemsSource="{Binding Statuses}"
+                        SelectedItem="{Binding SelectedStatus}" />
+
+                    <Button
+                        Text="Dodaj zgłoszenie"
+                        Command="{Binding AddCommand}"
+                        BackgroundColor="#2563EB"
+                        TextColor="White" />
+
+                    <Button
+                        Text="Zapisz zmiany"
+                        Command="{Binding UpdateCommand}"
+                        BackgroundColor="#D97706"
+                        TextColor="White" />
+
+                    <Button
+                        Text="Usuń zgłoszenie"
+                        Command="{Binding DeleteCommand}"
+                        BackgroundColor="#DC2626"
+                        TextColor="White" />
+
+                    <Button
+                        Text="Wyczyść formularz"
+                        Command="{Binding ClearCommand}"
+                        BackgroundColor="#6B7280"
+                        TextColor="White" />
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Lista zgłoszeń -->
+            <VerticalStackLayout Grid.Column="1" Spacing="10">
+
+                <Label
+                    Text="Lista zgłoszeń"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="#1F2937" />
+
+                <!-- Liczniki -->
+                <Border
+                    Padding="12"
+                    BackgroundColor="White"
+                    Stroke="#D1D5DB">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label
+                            Text="{Binding TotalTickets, StringFormat='Wszystkie zgłoszenia: {0}'}"
+                            FontAttributes="Bold"
+                            TextColor="#1F2937" />
+
+                        <Label
+                            Text="{Binding UnclosedTickets, StringFormat='Niezakończone zgłoszenia: {0}'}"
+                            FontAttributes="Bold"
+                            TextColor="#2563EB" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <CollectionView
+                    ItemsSource="{Binding Tickets}"
+                    SelectionMode="Single"
+                    SelectedItem="{Binding SelectedTicket}">
+
+                    <CollectionView.EmptyView>
+                        <Label
+                            Text="Brak zgłoszeń. Dodaj pierwsze!"
+                            Padding="10"
+                            TextColor="Gray" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="12"
+                                Margin="0,4"
+                                BackgroundColor="White"
+                                Stroke="#D1D5DB"
+                                StrokeThickness="1">
+
+                                <VerticalStackLayout Spacing="5">
+
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontAttributes="Bold"
+                                        FontSize="17"
+                                        TextColor="#111827" />
+
+                                    <Label
+                                        Text="{Binding Description}"
+                                        TextColor="#4B5563" />
+
+                                    <Label
+                                        Text="{Binding Priority, StringFormat='Priorytet: {0}'}"
+                                        TextColor="#2563EB" />
+
+                                    <Label
+                                        Text="{Binding Status, StringFormat='Status: {0}'}"
+                                        TextColor="#059669" />
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>
